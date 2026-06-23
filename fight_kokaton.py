@@ -240,6 +240,7 @@ def main():
                         bombs[i] = None
         bombs = [bomb for bomb in bombs if bomb is not None]
         beams = [beam for beam in beams if beam is not None]  # Noneでない要素だけのリストに更新
+        explosions = [explosion for explosion in explosions if explosion.life > 0]
         key_lst = pg.key.get_pressed()
         
         bird.update(key_lst, screen)
@@ -248,7 +249,6 @@ def main():
         beams = [beam for beam in beams if check_bound(beam.rct) == (True, True)]  # 画面外に出たら削除
         for bomb in bombs:
             bomb.update(screen)
-        explosions = [explosion for explosion in explosions if explosion.life > 0]
         for explosion in explosions:
             explosion.update(screen)
         score.update(screen)
